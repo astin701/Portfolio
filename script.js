@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const phonePattern = /^[6-9][0-9]{9}$/;
 
         if (!phonePattern.test(phone)) {
-            alert("Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.");
+            alert("Please enter a valid 10-digit mobile number");
             return;
         }
 
