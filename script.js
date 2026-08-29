@@ -76,6 +76,10 @@ window.addEventListener("scroll", () => {
 window.dispatchEvent(new Event("scroll"));
 
 
+// ================================
+// Contact Form + EmailJS
+// ================================
+
 document.addEventListener("DOMContentLoaded", function () {
 
     emailjs.init({
@@ -98,10 +102,44 @@ document.addEventListener("DOMContentLoaded", function () {
         const phone = document.getElementById("contactPhone").value.trim();
         const message = document.getElementById("contactMessage").value.trim();
 
+
+        // ================================
+        // Required Field Validation
+        // ================================
+
         if (!name || !email || !phone || !message) {
             alert("Please fill in all fields.");
             return;
         }
+
+
+        // ================================
+        // Email Validation
+        // ================================
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+            alert("Please enter a valid email address.");
+            return;
+        }
+
+
+        // ================================
+        // Mobile Number Validation
+        // ================================
+
+        const phonePattern = /^[6-9][0-9]{9}$/;
+
+        if (!phonePattern.test(phone)) {
+            alert("Please enter a valid 10-digit mobile number starting with 6, 7, 8, or 9.");
+            return;
+        }
+
+
+        // ================================
+        // EmailJS
+        // ================================
 
         const templateParams = {
             from_name: name,
